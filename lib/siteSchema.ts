@@ -122,12 +122,12 @@ export const organizationNode = {
   priceRange: "££",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "68 Claremont Cl",
+    streetAddress: "58 Mornington Terrace",
     addressLocality: "London",
-    postalCode: "E16 2LR",
+    postalCode: "NW1 7RU",
     addressCountry: "GB",
   },
-  hasMap: "https://share.google/VlClB6KZzYiCQH0vc",
+  hasMap: "https://www.google.com/maps/search/?api=1&query=58+Mornington+Terrace,+London+NW1+7RU",
   areaServed: [
     {
       "@type": "Country",
@@ -160,8 +160,8 @@ export const organizationNode = {
         "Saturday",
         "Sunday",
       ],
-      opens: "09:00",
-      closes: "21:00",
+      opens: "00:00",
+      closes: "23:59",
     },
   ],
   sameAs: SOCIAL_PROFILES,
