@@ -16,6 +16,13 @@ const STATIC_EXT = /\.(png|jpe?g|gif|svg|webp|ico|css|js|json|woff2?|ttf|txt|xml
 export function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
 
+  if (SPAM_PATTERNS.some((re) => re.test(path))) {
+    return new NextResponse('410 Gone', {
+      status: 410,
+      headers: { 'Content-Type': 'text/plain' },
+    });
+  }
+
   if (EXCLUDED.test(path) || STATIC_EXT.test(path)) {
     return NextResponse.next();
   }
@@ -30,16 +37,13 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  if (SPAM_PATTERNS.some((re) => re.test(path))) {
-    return new NextResponse('410 Gone', {
-      status: 410,
-      headers: { 'Content-Type': 'text/plain' },
-    });
-  }
-
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: '/((?!_next/static|_next/image).*)',
+  matcher: [
+    // Pages and extensionless paths. Keep .htm/.html/.php so spam URLs still 410.
+    // Skip _next internals, API routes, and real static assets.
+    '/((?!_next/|api/|.*\\.(?:png|jpe?g|gif|svg|webp|ico|css|js|mjs|map|json|woff2?|ttf|eot|txt|xml|pdf|webmanifest)$).*)',
+  ],
 };
