@@ -154,6 +154,12 @@ export const PAGE_BREADCRUMBS = {
       path: "/intellectual-property-notice",
     },
   ],
+  realEstateMarketingAgency: [
+    {
+      name: "Real Estate Marketing Agency",
+      path: "/real-estate-marketing-agency",
+    },
+  ],
   healthcareDigitalMarketingAgency: [
     {
       name: "Healthcare Digital Marketing Agency",
@@ -205,6 +211,8 @@ export const PAGE_DESCRIPTIONS = {
     "Refund and cancellation terms for 360 Smart Solutions Limited client engagements.",
   intellectualPropertyNotice:
     "Intellectual property notice for 360websolutions.co.uk and client deliverables.",
+  realEstateMarketingAgency:
+    "Real estate marketing agency in London for estate agents, letting agents and developers. Win more valuations and landlord leads.",
   healthcareDigitalMarketingAgency:
     "Healthcare digital marketing agency for UK clinics, hospitals, and healthcare businesses — NHS-experienced leadership, SEO, paid media, and compliant patient lead generation.",
   fintechMarketingAgency:

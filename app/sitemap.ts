@@ -22,6 +22,11 @@ const staticPages: SitemapEntry[] = [
 /** Keep in sync with `content/partials/site-header.html` Industries dropdown. */
 const industryPages: SitemapEntry[] = [
   {
+    path: "/real-estate-marketing-agency",
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
     path: "/healthcare-digital-marketing-agency",
     changeFrequency: "monthly",
     priority: 0.85,
